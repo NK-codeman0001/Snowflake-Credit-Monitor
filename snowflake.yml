@@ -1,0 +1,29 @@
+definition_version: 2
+entities:
+  SNOWWATCH_MONITOR_NK:
+    type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      name: YOUR_STREAMLIT_APP_ID
+      database: YOUR_DATABASE
+      schema: PUBLIC
+mixins:
+  streamlit_shared:
+    artifacts:
+      - pyproject.toml
+      - streamlit_app.py
+      - .streamlit/config.toml
+    title: SNOWWATCH_MONITOR_NK
+    query_warehouse: YOUR_WAREHOUSE
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    meta:
+      role: SYSADMIN
+    artifact_repositories:
+      - SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY
+    grants:
+      - privilege: USAGE
+        role: SYSADMIN
+        with_grant_option: true
+    main_file: streamlit_app.py
